@@ -89,8 +89,8 @@
 
 <script>
   // QUAN TRỌNG: Sau khi Deploy Apps Script Web App, thay URL bên dưới bằng URL /exec thật.
-  // Ví dụ: const API_URL = 'https://script.google.com/macros/s/AKfycb.../exec';
-  const API_URL = 'PASTE_APPS_SCRIPT_WEB_APP_EXEC_URL_HERE';
+  // Ví dụ: const API_URL = 'https://script.google.com/macros/s/AKfycbyZUa0zG5L1Ex0w7QXjQJGQj8makV13K5Em8Q97G8YawIPOfucSr97Y0IlacGtDpuZt/exec';
+  const API_URL = 'https://script.google.com/macros/s/AKfycbyZUa0zG5L1Ex0w7QXjQJGQj8makV13K5Em8Q97G8YawIPOfucSr97Y0IlacGtDpuZt/exec';
 
   const $ = s => document.querySelector(s);
   let dnSession = null;
@@ -101,7 +101,7 @@
   function setMsg(text, ok=true){const el=$('#message');el.className='msg '+(ok?'ok':'err');el.textContent=text;el.scrollIntoView({behavior:'smooth',block:'center'});}
   function normalizeMa(v){return String(v||'').trim().replace(/\s+/g,'');}
   function validMa(v){return /^(\d{10}|\d{13})$/.test(normalizeMa(v));}
-  function apiReady(){return API_URL && !/PASTE_APPS_SCRIPT_WEB_APP_EXEC_URL_HERE/.test(API_URL);}
+  function apiReady(){return API_URL && !/https://script.google.com/macros/s/AKfycbyZUa0zG5L1Ex0w7QXjQJGQj8makV13K5Em8Q97G8YawIPOfucSr97Y0IlacGtDpuZt/exec/.test(API_URL);}
 
   function apiGet(action, params={}){
     if(!apiReady()){ $('#setupWarning').style.display='block'; return Promise.reject(new Error('Chưa cấu hình API_URL trong GitHub index.html.')); }
